@@ -1,0 +1,153 @@
+@import "tailwindcss";
+
+:root {
+  /* Void Foundation */
+  --void-900: #050407;
+  --void-800: #0B0A1A;
+  --surface-700: #12101F;
+  --surface-600: #1A1830;
+  --line: #2A2740;
+
+  /* Sacred / Accent */
+  --gold-500: #E8C46A;
+  --gold-300: #F4D58D;
+  --aether-500: #7B5CFF;
+  --aether-300: #B388FF;
+  --plasma-400: #45E0D0;
+
+  /* Text */
+  --text-hi: #ECE8F5;
+  --text-mid: #9A95B5;
+  --text-low: #5C5878;
+
+  /* Semantic */
+  --success: #45E0D0;
+  --danger: #FF5C7A;
+  --warning: #FFB266;
+
+  /* Legacy */
+  --background: var(--void-900);
+  --foreground: var(--text-hi);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+
+  /* Void */
+  --color-void-900: var(--void-900);
+  --color-void-800: var(--void-800);
+  --color-surface-700: var(--surface-700);
+  --color-surface-600: var(--surface-600);
+  --color-line: var(--line);
+
+  /* Sacred */
+  --color-gold-500: var(--gold-500);
+  --color-gold-300: var(--gold-300);
+  --color-aether-500: var(--aether-500);
+  --color-aether-300: var(--aether-300);
+  --color-plasma-400: var(--plasma-400);
+
+  /* Text */
+  --color-text-hi: var(--text-hi);
+  --color-text-mid: var(--text-mid);
+  --color-text-low: var(--text-low);
+
+  /* Semantic */
+  --color-success: var(--success);
+  --color-danger: var(--danger);
+  --color-warning: var(--warning);
+
+  /* Fonts */
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+  --font-display: var(--font-cinzel);
+}
+
+body {
+  background: var(--void-900);
+  color: var(--text-hi);
+  font-family: var(--font-geist-sans), system-ui, sans-serif;
+}
+
+/* Glow utilities */
+.glow-gold {
+  box-shadow: 0 0 24px rgba(232, 196, 106, 0.3);
+}
+
+.glow-aether {
+  box-shadow: 0 0 40px rgba(123, 92, 255, 0.25);
+}
+
+.glow-plasma {
+  box-shadow: 0 0 20px rgba(69, 224, 208, 0.2);
+}
+
+/* Gradient border for awake cards */
+.border-gradient-awake {
+  border: 1px solid transparent;
+  background-clip: padding-box;
+  position: relative;
+}
+
+.border-gradient-awake::before {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  background: linear-gradient(135deg, var(--aether-500), var(--gold-500));
+  z-index: -1;
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+  -webkit-mask-composite: xor;
+  padding: 1px;
+}
+
+/* Starfield animation */
+@keyframes twinkle {
+  0%, 100% { opacity: 0.3; }
+  50% { opacity: 1; }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 20px rgba(123, 92, 255, 0.2); }
+  50% { box-shadow: 0 0 40px rgba(123, 92, 255, 0.4); }
+}
+
+@keyframes rotate-slow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--void-800);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--line);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-low);
+}
